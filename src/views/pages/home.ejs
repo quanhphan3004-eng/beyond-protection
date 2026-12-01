@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="<%= meta.lang %>">
+  <head>
+    <%- include('../partials/head') %>
+  </head>
+  <body>
+    <%- include('../partials/backdrop') %>
+    <%- include('../partials/header') %>
+    <div aria-hidden="true" class="progress"><i></i></div>
+    <main>
+      <% chapters.forEach(chapter => { %>
+      <%- include('../sections/' + chapter.id) %>
+      <% }) %>
+    </main>
+    <%- include('../partials/footer') %>
+    <button aria-label="Back to top" class="top-button">↑ Top</button>
+    <%- include('../partials/image-dialog') %>
+    <%- include('../partials/scripts') %>
+  </body>
+</html>

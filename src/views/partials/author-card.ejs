@@ -1,0 +1,31 @@
+<section class="author-card" aria-label="Author and assessment details">
+  <div class="author-person">
+    <div class="author-photo">
+      <% if (author.photo) { %>
+      <img src="<%= author.photo %>" alt="<%= author.name %>" />
+      <% } else { %>
+      <span aria-hidden="true"><%= author.initials %></span>
+      <% } %>
+    </div>
+    <div>
+      <div class="author-eyebrow">PREPARED BY · STUDENT AUTHOR</div>
+      <h2 class="author-name"><%= author.name %></h2>
+      <p class="author-id">Student ID: <%= author.studentId %></p>
+      <p class="author-program"><%= author.program %></p>
+    </div>
+  </div>
+  <div class="author-assessment">
+    <div class="author-logo">
+      <% if (assessment.logo) { %>
+      <img src="<%= assessment.logo %>" alt="<%= assessment.institution %>" />
+      <% } else { %>
+      <span><%= assessment.institution %></span>
+      <% } %>
+    </div>
+    <div class="author-eyebrow">ACADEMIC ASSESSMENT</div>
+    <h3 class="author-code"><%= assessment.code %></h3>
+    <p><%= assessment.course %></p>
+    <p><%= assessment.title %></p>
+    <small><%= assessment.note %></small>
+  </div>
+</section>

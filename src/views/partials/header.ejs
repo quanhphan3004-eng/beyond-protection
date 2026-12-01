@@ -1,0 +1,17 @@
+<header>
+  <a class="brand" href="#home"
+    ><span aria-hidden="true" class="brand-mark"
+      ><svg height="25" viewbox="0 0 32 32" width="25">
+        <path d="M8 24C6 13 16 5 25 6C26 16 18 25 8 24Z" fill="none" stroke="currentColor" stroke-width="1.7"></path>
+        <path d="M6 27 23 9M12 21l-1-7M16 17l6 1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.4"></path></svg></span
+    ><%= meta.brand %><small><%= meta.tagline %></small></a
+  >
+  <nav aria-label="Main navigation" class="nav">
+    <span aria-hidden="true" class="nav-slider"></span>
+    <% navItems.forEach(item => { %><a href="#<%= item.id %>"><%= item.label %></a><% }) %>
+  </nav>
+  <select aria-label="Navigate to a chapter" class="mobile-menu">
+    <% menuItems.forEach(item => { %><option value="<%= item.id %>"><%= item.label %></option><% }) %>
+  </select>
+  <button aria-pressed="false" class="header-read reading-toggle" type="button">Academic reading <span>↗</span></button>
+</header>
