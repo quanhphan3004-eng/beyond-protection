@@ -1,0 +1,18 @@
+{
+  "name": "beyond-protection",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Beyond Protection — an interactive academic exploration of young children's safety, health, nutrition, wellness and wellbeing.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.22.3"
+  }
+}

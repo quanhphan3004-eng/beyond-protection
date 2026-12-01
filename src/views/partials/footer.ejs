@@ -1,0 +1,26 @@
+<footer class="footer">
+  <svg class="footer-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 70 C220 20 420 110 720 62 S1180 10 1440 58 V120 H0Z" fill="currentColor" opacity=".35" />
+    <path d="M0 92 C260 50 480 122 760 86 S1210 48 1440 84 V120 H0Z" fill="currentColor" />
+  </svg>
+  <div class="footer-inner">
+    <%- include('author-card') %>
+    <div class="footer-cover">
+      <a class="footer-brand" href="#home"><%= meta.brand %></a>
+      <p class="footer-tagline"><%= meta.tagline %></p>
+      <div class="footer-meta"><%= footer.course %><br /><span><%= footer.note %></span></div>
+    </div>
+    <nav class="footer-contents" aria-label="Chapters">
+      <% menuItems.forEach((item, i) => { %><a href="#<%= item.id %>"
+        ><span><%= String(i + 1).padStart(2, '0') %></span><%= item.label %></a
+      ><% }) %>
+    </nav>
+    <div class="footer-actions">
+      <a href="#evidence">References</a><a href="#images">Image credits</a
+      ><a class="footer-pdf" download="<%= footer.pdf.filename %>" href="<%= footer.pdf.href %>">Original academic PDF ↓</a
+      ><button aria-label="Pause animation" aria-pressed="false" class="motion-control footer-motion" title="Pause animation" type="button">
+        <span aria-hidden="true">Ⅱ</span>
+      </button>
+    </div>
+  </div>
+</footer>
