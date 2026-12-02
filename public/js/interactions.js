@@ -58,8 +58,30 @@ qa('[data-choice]').forEach(b =>
 );
 qa('[data-lens]').forEach(b =>
   b.addEventListener('click', () => {
-    qa('[data-lens]').forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+    const selected = b.dataset.lens;
+    qa('[data-lens]').forEach(c => {
+      const active = c === b;
+      c.setAttribute('aria-pressed', String(active));
+      const name = qs('strong', c)?.textContent.trim();
+      const label = qs('.care-tap-label', c);
+      const arrow = qs('.care-tap-arrow', c);
+      if (label) label.textContent = (active ? 'Viewing ' : 'Explore ') + name;
+      if (arrow) arrow.textContent = active ? '✓' : '↓';
+    });
+    const panel = qs('#care-judgement');
     qs('#lens-description').textContent = b.dataset.desc;
+    if (panel) {
+      panel.dataset.activeLens = selected;
+      qs('#care-current-lens').textContent = String(Number(selected) + 1).padStart(2,'0') + ' / ' + qs('strong', b).textContent.trim();
+      panel.classList.remove('is-updated');
+      void panel.offsetWidth;
+      panel.classList.add('is-updated');
+      const rect = panel.getBoundingClientRect();
+      if (rect.bottom > window.innerHeight - 24 || rect.top < 100) {
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.classList.contains('motion-paused') || document.body.classList.contains('reading-mode');
+        panel.scrollIntoView({behavior:still?'instant':'smooth',block:'center'});
+      }
+    }
   }),
 );
 qa('.flip').forEach(b =>
