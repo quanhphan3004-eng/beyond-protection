@@ -114,42 +114,7 @@
       butterfly(1360, 450, '#e4bc66', -1) +
       edges.map((x, i) => flower(x, 810, 0.65, '#b9a5d7', 'flower-sway', -i * 0.8)).join(''),
   };
-  const fields = [];
-  $$('main>section').forEach(sec => {
-    let f = document.createElement('div');
-    f.className = 'weather-field';
-    f.setAttribute('aria-hidden', 'true');
-    f.dataset.weather = sec.id;
-    f.innerHTML = svg((weather[sec.id] || weather.images)());
-    sec.prepend(f);
-    fields.push([sec, f]);
-  });
-  let framePending = false;
-  function positionWeather() {
-    framePending = false;
-    const head = $('header').getBoundingClientRect().bottom;
-    const h = Math.max(350, innerHeight - head);
-    fields.forEach(([sec, f]) => {
-      const r = sec.getBoundingClientRect();
-      const visible = r.bottom > head && r.top < innerHeight;
-      f.classList.toggle('weather-visible', visible);
-      if (visible) {
-        const height = Math.min(h, r.height);
-        f.style.setProperty('--weather-h', height + 'px');
-        f.style.setProperty('--weather-y', Math.max(0, Math.min(r.height - height, head - r.top)) + 'px');
-      }
-    });
-  }
-  function queueWeather() {
-    if (!framePending) {
-      framePending = true;
-      requestAnimationFrame(positionWeather);
-    }
-  }
-  addEventListener('scroll', queueWeather, { passive: true });
-  addEventListener('resize', queueWeather);
-  new ResizeObserver(queueWeather).observe(document.querySelector('main'));
-  queueWeather();
+  // Weather now handled by lightweight living-worlds.js; retain rail illustrations.
   // Custom original storybook illustrations, no text or clinical claims.
   const child = (x, y, skin, hair, shirt, pose = 0) =>
     `<g transform="translate(${x} ${y})"><ellipse cy="86" rx="46" ry="9" fill="#75938b" opacity=".11"/><path d="M-24 42L-26 76Q-31 86 -44 83L-44 76 -36 70 -36 36M21 42L26 75Q31 86 42 82L42 75 33 70 35 34" fill="#557d96" stroke="#557d96" stroke-width="8" stroke-linejoin="round"/><path d="M-32 5Q-52 16 -48 42Q-43 51 -37 44L-26 20M32 6Q50 ${pose ? '-10' : '20'} 50 ${pose ? '-26' : '37'}" fill="none" stroke="${skin}" stroke-width="13" stroke-linecap="round"/><path d="M-31 -8Q0 -22 31 -8L37 46Q0 58 -37 46Z" fill="${shirt}"/><path d="M-12 -11Q0 1 12 -11" fill="none" stroke="#fff8e9" stroke-width="4"/><circle cy="-44" r="37" fill="${skin}"/><circle cx="-35" cy="-43" r="7" fill="${skin}"/><circle cx="35" cy="-43" r="7" fill="${skin}"/><path d="M-36 -42Q-49 -88 -4 -91Q39 -94 39 -43Q26 -48 20 -66Q-5 -45 -36 -54Z" fill="${hair}"/><path d="M-28 -65Q-21 -82 -6 -80" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="4" stroke-linecap="round"/><circle cx="-12" cy="-45" r="3" fill="#3a4d4b"/><circle cx="13" cy="-45" r="3" fill="#3a4d4b"/><path d="M-7 -31Q1 -24 9 -31" fill="none" stroke="#9b645b" stroke-width="2.8" stroke-linecap="round"/><circle cx="-22" cy="-34" r="6" fill="#e8a9a0" opacity=".55"/><circle cx="23" cy="-34" r="6" fill="#e8a9a0" opacity=".55"/></g>`;

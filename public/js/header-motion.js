@@ -22,7 +22,7 @@
   const photos = [
     ...document.querySelectorAll('.hero-photo img,.wide-photo img,.journey-card img,.case-visual img'),
   ].filter(im => !im.closest('figure') || !im.closest('figure').textContent.match(/infographic|poster|diagram/i));
-  photos.forEach(im => im.classList.add('photo-glide'));
+  // Photo movement is handled by the slideshow, not per-scroll geometry updates.
   const setMotion = v => {
     paused = v;
     document.body.classList.toggle('motion-paused', v);
@@ -67,14 +67,7 @@
     document.documentElement.style.setProperty('--header-clearance', (head.offsetHeight + (parseFloat(getComputedStyle(head).top) || 0) + 12) + 'px');
     const progress = document.querySelector('.progress');
     if (progress) progress.style.top = head.getBoundingClientRect().bottom + 3 + 'px';
-    if (!paused && !document.body.classList.contains('reading-mode'))
-      photos.forEach(im => {
-        let r = im.getBoundingClientRect();
-        if (r.bottom > 0 && r.top < innerHeight) {
-          let offset = Math.max(-5, Math.min(5, ((innerHeight / 2 - (r.top + r.height / 2)) / innerHeight) * 12));
-          im.style.setProperty('--photo-y', offset.toFixed(2) + 'px');
-        }
-      });
+
   }
   function queue() {
     if (!scheduled) {

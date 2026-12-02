@@ -29,76 +29,90 @@
   const waves=(c)=>seq(4,i=>'<g class="world-wave" '+style(i,7+i*2)+'><path d="M-220 '+(480+i*82)+'Q-40 '+(425+i*82)+' 140 '+(480+i*82)+'T500 '+(480+i*82)+'T860 '+(480+i*82)+'T1220 '+(480+i*82)+'T1580 '+(480+i*82)+'T1940 '+(480+i*82)+'V940H-220Z" fill="'+c+'" opacity="'+(.17+i*.075)+'"/><path d="M-220 '+(478+i*82)+'Q-40 '+(423+i*82)+' 140 '+(478+i*82)+'T500 '+(478+i*82)+'T860 '+(478+i*82)+'T1220 '+(478+i*82)+'T1580 '+(478+i*82)+'T1940 '+(478+i*82)+'" stroke="#fffff7" stroke-opacity=".69" stroke-width="'+(2+i)+'" fill="none"/></g>');
   const hills=(far,near)=>group('world-depth-far','<path d="M-70 530L125 340 240 420 440 250 635 460 785 325 960 470 1180 278 1500 450V900H-70Z" fill="'+far+'" opacity=".43"/><path d="M-60 625Q140 410 330 550T710 535T1090 490T1510 510V900H-60Z" fill="'+far+'" opacity=".52"/>')+group('world-depth-near','<path d="M-100 635Q110 512 275 650T630 665T1000 585T1540 595V930H-100Z" fill="'+near+'" opacity=".47"/><path d="M-100 747Q160 655 350 760T700 740T1100 705T1540 722V930H-100Z" fill="'+near+'" opacity=".52"/>');
   const tree=(x,y,s,c,i)=>place(x,y,'<g class="world-grass" '+style(i,6+i)+'><path d="M0 0Q-7-72 0-182M0-68L-52-129M0-91L51-146" stroke="#9b8367" stroke-width="10" stroke-linecap="round" fill="none"/><g fill="'+c+'"><ellipse cx="-37" cy="-149" rx="48" ry="58"/><ellipse cx="18" cy="-177" rx="53" ry="66"/><ellipse cx="60" cy="-138" rx="48" ry="52"/><ellipse cx="4" cy="-111" rx="52" ry="40"/></g>'+seq(6,j=>'<circle cx="'+(-40+rng(j,i)*106)+'" cy="'+(-195+rng(j,i+4)*89)+'" r="7" fill="#e9bc75" opacity=".82"/>')+'</g>',s);
-  const scenes = [];
-  document.querySelectorAll('main>section').forEach(sec=>{
-    const t=themes[sec.id]; if(!t)return;
-    const [sky,light,far,near,kind]=t;
+
+  // SVGs are static images, not hundreds of live animated SVG nodes.
+  // Each visible chapter has at most three moving compositor layers.
+  const records=new Map();
+  const image=(cls,body,color)=>{
+    const el=document.createElement('img');
+    el.className='world-image '+cls;el.alt='';el.draggable=false;
+    el.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820" preserveAspectRatio="none" color="'+color+'">'+body+'</svg>');
+    return el;
+  };
+  function build(sec){
+    const [sky,light,far,near,kind]=themes[sec.id];
     const key='world-'+sec.id;
     const side=kind==='ocean'?'#4e819f':kind==='sunset'?'#967c7c':'#668c84';
-    let art='';
+    const moon=kind==='twilight',sunY=kind==='sunset'?340:140;
+    let ground='',nearArt='',motionA='',motionB='';
     if(kind==='ocean'){
-      art=group('world-depth-far','<path d="M0 440Q320 390 720 445T1440 440V900H0Z" fill="'+far+'" opacity=".28"/>')+waves(near)
-        +seq(18,i=>place(i%2?1285+rng(i,1)*145:20+rng(i,1)*145,490+rng(i,2)*295,'<path class="world-shimmer" '+style(i,3+rng(i,3)*5)+' d="M-12 0H12" stroke="#fff9dc" stroke-width="2.5" stroke-linecap="round"/>'))
-        +birds(180,135,.85,1)+birds(1200,245,.66,2);
-    } else {
-      art=hills(far,near);
+      ground='<path d="M0 450Q320 410 720 445T1440 440V900H0Z" fill="'+far+'" opacity=".28"/>';
+      nearArt=waves(near);
+      motionA=birds(170,155,.85,1)+birds(1240,235,.7,2);
+      motionB=seq(8,i=>place(i%2?1280+rng(i,1)*140:20+rng(i,1)*140,490+rng(i,2)*290,'<path d="M-12 0H12" stroke="#fff9dc" stroke-width="3" stroke-linecap="round"/>'));
+    }else{
+      ground=hills(far,near);
       if(kind==='garden'){
-        art+=seq(10,i=>flower(i,['#d995bb','#edb8cd','#b89fd1'][i%3]))+seq(16,i=>petal(i,['#e4a5c5','#f0c2d5','#c8a9d9'][i%3]))+butterfly(75,300,'#c98fbc',1)+butterfly(1350,390,'#d2a0cd',2);
+        nearArt=seq(8,i=>flower(i,['#d995bb','#edb8cd','#b89fd1'][i%3]));
+        motionA=butterfly(75,300,'#c98fbc',1)+butterfly(1350,390,'#d2a0cd',2);
+        motionB=seq(9,i=>petal(i,['#e4a5c5','#f0c2d5','#c8a9d9'][i%3]));
       }else if(kind==='orchard'){
-        art+=tree(20,820,1.55,'#94b779',1)+tree(1420,820,1.6,'#8db172',2)+seq(13,i=>petal(i,['#8eaf6d','#bfd38c','#d9c47c'][i%3]))+butterfly(1330,240,'#e4bb68',1);
+        nearArt=tree(20,820,1.55,'#94b779',1)+tree(1420,820,1.6,'#8db172',2);
+        motionA=butterfly(1330,240,'#e4bb68',1);
+        motionB=seq(9,i=>petal(i,['#8eaf6d','#bfd38c','#d9c47c'][i%3]));
       }else if(kind==='rain'){
-        art+=seq(24,i=>place(i%2?1290+rng(i,1)*150:15+rng(i,1)*150,80+rng(i,2)*720,'<path class="world-rain" '+style(i,1.8+rng(i,3)*1.2)+' d="M0 0l-13 40" stroke="#76b0bc" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>'))+seq(8,i=>flower(i,'#efd38d'));
+        nearArt=seq(5,i=>flower(i,'#efd38d'));
+        motionA=seq(12,i=>place(i%2?1290+rng(i,1)*150:15+rng(i,1)*150,80+rng(i,2)*720,'<path d="M0 0l-13 40" stroke="#76b0bc" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>'));
+        motionB=cloud(160,115,1.1,.55)+cloud(1130,260,.85,.5);
       }else if(kind==='twilight'){
-        art+=seq(20,i=>glow(i,i%2?'#fff0b4':'#f2c8ee'));
+        motionA=seq(7,i=>glow(i,i%2?'#fff0b4':'#f2c8ee'));
+        motionB=seq(6,i=>glow(i+8,'#f2d4f1'));
       }else{
-        art+=birds(130,150,.85,1)+birds(1220,220,.65,2)+seq(8,i=>grass(i,near));
-        if(kind==='sunset')art+=seq(12,i=>glow(i,'#ffe6a6'));
-        if(kind==='valley')art+=seq(9,i=>petal(i,'#9bc2af'));
+        nearArt=seq(6,i=>grass(i,near));
+        motionA=birds(130,150,.85,1)+birds(1220,220,.65,2);
+        motionB=kind==='sunset'?seq(7,i=>glow(i,'#ffe6a6')):kind==='valley'?seq(6,i=>petal(i,'#9bc2af')):cloud(160,115,1.1,.55)+cloud(1130,260,.85,.5);
       }
     }
-    const moon=kind==='twilight';
-    const sunY=kind==='sunset'?340:140;
-    const frame=document.createElement('div');
-    frame.className='living-world';frame.dataset.world=kind;frame.setAttribute('aria-hidden','true');
-    frame.innerHTML='<div class="world-atmosphere"></div><svg viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" focusable="false" xmlns="http://www.w3.org/2000/svg" style="color:'+side+'"><defs><radialGradient id="'+key+'-halo"><stop stop-color="'+light+'" stop-opacity=".92"/><stop offset=".42" stop-color="'+light+'" stop-opacity=".38"/><stop offset="1" stop-color="'+light+'" stop-opacity="0"/></radialGradient><linearGradient id="'+key+'-ray" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff6d5" stop-opacity=".5"/><stop offset="1" stop-color="#fff6d5" stop-opacity="0"/></linearGradient></defs>'
-    +group('world-depth-sky','<circle class="world-halo" cx="1200" cy="'+sunY+'" r="310" fill="url(#'+key+'-halo)"/><circle cx="1200" cy="'+sunY+'" r="'+(moon?40:61)+'" fill="'+light+'" opacity=".78"/>'+ (moon?'<circle cx="1217" cy="'+(sunY-14)+'" r="39" fill="'+sky+'" opacity=".92"/>':'<g class="world-rays" fill="url(#'+key+'-ray)"><path d="M1160 90 680 780 900 780 1200 90ZM1210 90 1000 800 1160 800 1230 90ZM1250 90 1310 780 1440 780 1270 90Z"/></g>')+cloud(160,115,1.1,.55)+cloud(1130,260,.85,.5))
-    +art+'</svg><div class="world-mist"></div>';
-    sec.prepend(frame);scenes.push({sec,frame});
-  });
-  let queued=false;
-  const calm=()=>reduce.matches||document.body.classList.contains('reading-mode')||document.body.classList.contains('motion-paused')||document.hidden;
-  function update(){
-    queued=false;
-    const head=document.querySelector('header')?.getBoundingClientRect().bottom||0;
-    const height=Math.max(240,innerHeight-head);
-    scenes.forEach(({sec,frame})=>{
-      const r=sec.getBoundingClientRect();
-      const visible=r.bottom>head&&r.top<innerHeight;
-      frame.classList.toggle('world-visible',visible);
-      if(!visible)return;
-      const h=Math.min(height,r.height);
-      const y=clamp(head-r.top,0,Math.max(0,r.height-h));
-      const p=clamp((head-r.top)/Math.max(1,r.height),-.2,1);
-      frame.style.setProperty('--world-height',h+'px');
-      frame.style.setProperty('--world-y',y+'px');
-      if(!calm()){
-        frame.style.setProperty('--world-far',(-p*25)+'px');
-        frame.style.setProperty('--world-near',(-p*72)+'px');
-        frame.style.setProperty('--world-sky',(-p*12)+'px');
-      }
-    });
+    const defs='<defs><radialGradient id="'+key+'-halo"><stop stop-color="'+light+'" stop-opacity=".92"/><stop offset=".42" stop-color="'+light+'" stop-opacity=".38"/><stop offset="1" stop-color="'+light+'" stop-opacity="0"/></radialGradient><linearGradient id="'+key+'-ray" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff6d5" stop-opacity=".48"/><stop offset="1" stop-color="#fff6d5" stop-opacity="0"/></linearGradient></defs>';
+    const skyArt=defs+'<circle cx="1200" cy="'+sunY+'" r="310" fill="url(#'+key+'-halo)"/><circle cx="1200" cy="'+sunY+'" r="'+(moon?40:61)+'" fill="'+light+'" opacity=".78"/>'+ (moon?'<circle cx="1217" cy="'+(sunY-14)+'" r="39" fill="'+sky+'" opacity=".92"/>':'<g fill="url(#'+key+'-ray)"><path d="M1160 90 680 780 900 780 1200 90ZM1210 90 1000 800 1160 800 1230 90ZM1250 90 1310 780 1440 780 1270 90Z"/></g>');
+    const wrap=document.createElement('div');
+    wrap.className='living-world';wrap.dataset.world=kind;wrap.setAttribute('aria-hidden','true');
+    const frame=document.createElement('div');frame.className='world-stage';
+    const atmosphere=document.createElement('div');atmosphere.className='world-atmosphere';
+    const veil=document.createElement('div');veil.className='world-veil';
+    frame.append(atmosphere,image('world-static',skyArt+ground,side));
+    if(nearArt)frame.append(image('world-foreground',nearArt,side));
+    if(motionA)frame.append(image('world-motion-a',motionA,side));
+    if(motionB)frame.append(image('world-motion-b',motionB,side));
+    frame.append(veil);
+    wrap.append(frame);
+    sec.prepend(wrap);sec.classList.add('world-mounted');
+    return wrap;
   }
-  const queue=()=>{if(!queued){queued=true;requestAnimationFrame(update)}};
-  addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);
-  document.addEventListener('visibilitychange',queue);reduce.addEventListener?.('change',queue);
-  new ResizeObserver(queue).observe(document.querySelector('main'));
-  new MutationObserver(queue).observe(document.body,{attributes:true,attributeFilter:['class']});
-  document.querySelectorAll('#lab [data-choice]').forEach(b=>b.addEventListener('click',()=>{
-    const lab=document.querySelector('#lab .living-world');
-    if(lab)lab.dataset.response=b.dataset.choice==='2'?'considered':'review';
-  }));
-  document.querySelectorAll('#lab [data-case]').forEach(b=>b.addEventListener('click',()=>{
-    const lab=document.querySelector('#lab .living-world');if(lab)delete lab.dataset.response;
-  }));
-  queue();
+  const sections=[...document.querySelectorAll('main>section')].filter(sec=>themes[sec.id]);
+  // Only intersecting chapters have image layers in the DOM. No scroll event handler.
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      const sec=entry.target;
+      if(entry.isIntersecting){
+        let world=records.get(sec);
+        if(!world){world=build(sec);records.set(sec,world);}
+        world.classList.add('world-visible');
+      }else{
+        const world=records.get(sec);
+        if(world){world.remove();records.delete(sec);sec.classList.remove('world-mounted');}
+      }
+    }
+  },{threshold:0});
+  sections.forEach(sec=>observer.observe(sec));
+  const lab=document.querySelector('#lab');
+  function updateLab(){
+    if(!lab)return;
+    const panel=lab.querySelector('[data-case-panel]:not([hidden])');
+    const button=panel?.querySelector('[data-choice][aria-pressed="true"]');
+    const world=records.get(lab);
+    if(world){if(button)world.dataset.response=button.dataset.choice==='2'?'considered':'review';else delete world.dataset.response;}
+  }
+  lab?.addEventListener('click',e=>{if(e.target.closest('[data-choice],[data-case],[data-lab-next]'))requestAnimationFrame(updateLab)});
+  document.addEventListener('visibilitychange',()=>document.body.classList.toggle('world-tab-hidden',document.hidden));
 })();
