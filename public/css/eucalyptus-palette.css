@@ -44,3 +44,51 @@
   body:not(.reading-mode) footer.footer{background:linear-gradient(180deg,transparent 0 53px,var(--footer-bg) 53px,#45665b 43%,#304f48 100%);}
  }
 }
+
+/* Stronger green tonal depth, no moving gradient or additional paint layers. */
+@media screen {
+ body:not(.reading-mode) {
+  --editorial-green-gradient:linear-gradient(112deg,#264b40 0%,#3e705a 28%,#577d60 53%,#30705e 76%,#234e45 100%);
+ }
+ @supports ((background-clip:text) or (-webkit-background-clip:text)) {
+  body:not(.reading-mode) .hero h1,
+  body:not(.reading-mode) .chapter-head h2 {
+   background-image:var(--editorial-green-gradient);
+   background-clip:text;-webkit-background-clip:text;
+   color:transparent;
+  }
+  /* Keep every chapter's existing accent word and hero's rose accent. */
+  body:not(.reading-mode) .chapter-head h2 em{color:var(--accent);}
+  body:not(.reading-mode) .hero h1 span{color:#a45d86;}
+ }
+ body:not(.reading-mode) header.editorial-header{
+  background:linear-gradient(115deg,#e2eee0 0%,#fafcf5 37%,#f2f6ec 65%,#d3e6d8 100%);
+  border-color:#c2d8ca;
+ }
+ body:not(.reading-mode) header.editorial-header .brand{color:#325f4d;}
+ body:not(.reading-mode) header.editorial-header .header-read{
+  background:linear-gradient(120deg,#477f64,#286450 52%,#214c42);
+  border-color:#376e58;
+ }
+ body:not(.reading-mode) footer.footer{
+  --footer-bg:#62876e;
+  --footer-seam:89px;
+  background:radial-gradient(ellipse at 6% 37%,#8ea97d44,transparent 52%) 0 var(--footer-seam)/100% calc(100% - var(--footer-seam)) no-repeat,
+   linear-gradient(130deg,#62876e 0%,#4d765c 30%,#386650 54%,#2c554a 77%,#203e36 100%) 0 var(--footer-seam)/100% calc(100% - var(--footer-seam)) no-repeat;
+ }
+ body:not(.reading-mode) footer.footer .footer-inner:before{
+  background:radial-gradient(circle,#e8d2a52b,transparent 68%);
+ }
+ /* The wave's lower edge meets the same green gradient without a hard line. */
+ body:not(.reading-mode) footer.footer .footer-wave{color:#62876e;}
+ body:not(.reading-mode) footer.footer .footer-contents a{color:#fffdf5!important;}
+ body:not(.reading-mode) footer.footer .footer-meta{color:#fffdf5;}
+ body:not(.reading-mode) footer.footer .footer-meta span{color:#f0f4e9;}
+ body:not(.reading-mode) footer.footer .footer-tagline,
+ body:not(.reading-mode) footer.footer .footer-contents a span{color:#f6e6ca;}
+ @media(max-width:760px){body:not(.reading-mode) footer.footer{--footer-seam:53px;}}
+ @media(forced-colors:active){
+  body:not(.reading-mode) .hero h1,
+  body:not(.reading-mode) .chapter-head h2{background:none;color:CanvasText;}
+ }
+}
