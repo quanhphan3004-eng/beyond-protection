@@ -48,14 +48,36 @@ qa('[data-open-case]').forEach(b =>
     if (!reading) showCase(+b.dataset.openCase);
   }),
 );
+qa('.lab-case').forEach(card => {
+  qs('details', card).open = false;
+  card.classList.add('lab-enhanced');
+});
 qa('[data-choice]').forEach(b =>
   b.addEventListener('click', () => {
     const card = b.closest('.case-card');
     qa('[data-choice]', card).forEach(c => c.setAttribute('aria-pressed', String(c === b)));
     qs('.feedback', card).textContent = b.dataset.feedback;
+    const result = qs('.lab-result', card);
+    if (result) {
+      result.dataset.state = b.dataset.choice === '2' ? 'considered' : 'review';
+      qs('.lab-result-heading', result).textContent = b.dataset.verdict;
+      card.classList.add('lab-answered');
+      result.classList.remove('lab-reveal');
+      void result.offsetWidth;
+      result.classList.add('lab-reveal');
+    }
     qs('details', card).open = true;
   }),
 );
+qa('[data-lab-next]').forEach(b => b.addEventListener('click', () => {
+  const n = +b.dataset.labNext;
+  showCase(n);
+  const tab = qs('.lab-tabs [data-case="'+n+'"]');
+  if (tab) {
+    tab.focus({preventScroll:true});
+    tab.scrollIntoView({block:'center', behavior:prefersReduced || document.body.classList.contains('motion-paused') ? 'instant' : 'smooth'});
+  }
+}));
 qa('[data-lens]').forEach(b =>
   b.addEventListener('click', () => {
     const selected = b.dataset.lens;
