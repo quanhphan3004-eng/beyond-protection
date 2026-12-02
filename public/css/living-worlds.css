@@ -36,3 +36,31 @@ header.editorial-header.compact{backdrop-filter:none;-webkit-backdrop-filter:non
 @media screen and (max-width:650px){.world-stage{opacity:.68}.world-motion-b{display:none}.world-veil{background:linear-gradient(90deg,transparent,#fffdf5b3 30%,#fffdf5b3 70%,transparent);}}
 @media(prefers-reduced-motion:reduce){.living-world *{animation:none!important;transform:none!important;}}
 @media print{.living-world{display:none!important;}}
+
+/* Visible Cinematic: larger travel, same lightweight image layers. */
+@media screen {
+  .world-stage{opacity:1}
+  .world-foreground{animation-duration:8s;opacity:.96}
+  .world-motion-a{animation-duration:8s}
+  .world-motion-b{animation-duration:9s}
+  .world-veil{background:linear-gradient(90deg,transparent 0%,transparent 9%,#fffdf54d 17%,#fffdf5ad 32%,#fffdf5d1 50%,#fffdf5ad 68%,#fffdf54d 83%,transparent 91%,transparent 100%),linear-gradient(180deg,var(--scene,#f7f1ea) 0%,transparent 8%,transparent 90%,#fffdf58a 100%)}
+  .living-world[data-world="mountain"] .world-motion-b,.living-world[data-world="dawn"] .world-motion-b{animation:visible-clouds 10s linear infinite alternate}
+  .living-world[data-world="ocean"] .world-foreground{animation:visible-waves 4.8s ease-in-out infinite alternate}
+  .living-world[data-world="ocean"] .world-motion-b{animation:visible-shimmer 3.8s ease-in-out infinite alternate}
+  .living-world[data-world="garden"] .world-motion-a,.living-world[data-world="orchard"] .world-motion-a{animation:visible-flight 7s ease-in-out infinite alternate}
+  .living-world[data-world="garden"] .world-motion-b,.living-world[data-world="orchard"] .world-motion-b{animation:visible-petals 7.2s linear infinite}
+  .living-world[data-world="rain"] .world-motion-a{animation:visible-rain 1.9s linear infinite}
+  .living-world[data-world="twilight"] .world-motion-a{animation:visible-glow 4.8s ease-in-out infinite alternate}
+  .living-world[data-world="twilight"] .world-motion-b,.living-world[data-world="sunset"] .world-motion-b{animation:visible-glow 5.2s ease-in-out -2.3s infinite alternate}
+  @keyframes lite-depth{from{transform:translate3d(-17px,8px,0)}to{transform:translate3d(19px,-12px,0)}}
+  @keyframes lite-drift{from{transform:translate3d(-38px,24px,0)}to{transform:translate3d(49px,-32px,0)}}
+  @keyframes lite-float{from{transform:translate3d(-22px,25px,0);opacity:.56}to{transform:translate3d(38px,-28px,0);opacity:1}}
+  @keyframes visible-clouds{from{transform:translate3d(-65px,0,0)}to{transform:translate3d(80px,-10px,0)}}
+  @keyframes visible-waves{from{transform:translate3d(-45px,12px,0) scale(1.09)}to{transform:translate3d(45px,-18px,0) scale(1.09)}}
+  @keyframes visible-shimmer{from{transform:translate3d(-16px,9px,0);opacity:.35}to{transform:translate3d(20px,-10px,0);opacity:1}}
+  @keyframes visible-flight{0%{transform:translate3d(-35px,32px,0)}35%{transform:translate3d(32px,-38px,0)}70%{transform:translate3d(-10px,-66px,0)}100%{transform:translate3d(50px,-9px,0)}}
+  @keyframes visible-petals{0%{transform:translate3d(-25px,-90px,0);opacity:0}12%{opacity:1}85%{opacity:.95}100%{transform:translate3d(40px,100px,0);opacity:0}}
+  @keyframes visible-rain{0%{transform:translate3d(22px,-100px,0);opacity:0}12%{opacity:1}82%{opacity:.95}100%{transform:translate3d(-26px,110px,0);opacity:0}}
+  @keyframes visible-glow{from{transform:translate3d(-13px,18px,0);opacity:.2}to{transform:translate3d(18px,-22px,0);opacity:1}}
+}
+@media screen and (max-width:650px){.world-stage{opacity:.75}.world-veil{background:linear-gradient(90deg,transparent,#fffdf5bd 30%,#fffdf5bd 70%,transparent)}}
