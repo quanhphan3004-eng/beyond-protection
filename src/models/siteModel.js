@@ -49,7 +49,6 @@ const assessment = {
   code: 'EPRO501 · Assessment 3',
   course: 'Early Childhood Education and Care in the Australian Context',
   title: 'Multimodal text · Beyond Protection: The Invisible Art of Care',
-  note: 'Student work · Not an official institutional publication',
 };
 
 const footer = {
