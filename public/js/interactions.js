@@ -151,7 +151,7 @@ function scrollUpdate() {
     if (s.getBoundingClientRect().height > 0 && s.getBoundingClientRect().top < innerHeight * 0.35) active = s.id;
   });
   nav.forEach(a => {
-    let on = a.hash === '#' + active;
+    let on = a.hash === '#' + (active === 'images' ? 'evidence' : active);
     a.classList.toggle('active', on);
     if (on) a.setAttribute('aria-current', 'location');
     else a.removeAttribute('aria-current');

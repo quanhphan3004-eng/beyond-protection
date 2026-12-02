@@ -26,13 +26,14 @@
   const setMotion = v => {
     paused = v;
     document.body.classList.toggle('motion-paused', v);
+    if (!toggle) return;
     toggle.setAttribute('aria-pressed', String(v));
     toggle.setAttribute('aria-label', v ? 'Enable decorative motion' : 'Pause decorative motion');
     toggle.title = v ? 'Enable decorative motion' : 'Pause decorative motion';
     toggle.querySelector('span').textContent = v ? 'Enable motion' : 'Pause motion';
   };
   setMotion(paused);
-  toggle.addEventListener('click', () => {
+  toggle?.addEventListener('click', () => {
     setMotion(!paused);
     update();
   });
@@ -56,13 +57,14 @@
     scheduled = false;
     head.classList.toggle('compact', scrollY > 80);
     const active = nav.querySelector('a.active');
-    if (active) {
+    if (active && nav.offsetWidth > 0) {
       const c = colors[active.hash.slice(1)] || colors.home;
       document.documentElement.style.setProperty('--nav-ink', c[0]);
       document.documentElement.style.setProperty('--nav-pale', c[1]);
       slider.style.width = active.offsetWidth + 'px';
       slider.style.transform = `translateX(${active.offsetLeft}px)`;
     }
+    document.documentElement.style.setProperty('--header-clearance', (head.offsetHeight + (parseFloat(getComputedStyle(head).top) || 0) + 12) + 'px');
     const progress = document.querySelector('.progress');
     if (progress) progress.style.top = head.getBoundingClientRect().bottom + 3 + 'px';
     if (!paused && !document.body.classList.contains('reading-mode'))

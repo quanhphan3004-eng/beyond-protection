@@ -1,4 +1,4 @@
-<header>
+<header class="editorial-header">
   <a class="brand" href="#home"
     ><span aria-hidden="true" class="brand-mark"
       ><svg height="25" viewbox="0 0 32 32" width="25">
@@ -8,7 +8,7 @@
   >
   <nav aria-label="Main navigation" class="nav">
     <span aria-hidden="true" class="nav-slider"></span>
-    <% navItems.forEach(item => { %><a href="#<%= item.id %>"><%= item.label %></a><% }) %>
+    <% navItems.forEach(item => { %><a href="#<%= item.id %>" data-chapter="<%= item.id %>"><%= item.label %></a><% }) %>
   </nav>
   <select aria-label="Navigate to a chapter" class="mobile-menu">
     <% menuItems.forEach(item => { %><option value="<%= item.id %>"><%= item.label %></option><% }) %>
