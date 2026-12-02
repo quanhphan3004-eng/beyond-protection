@@ -1,0 +1,45 @@
+/* Hover micro-interactions — independent of the existing cinematic layer.
+   Scale the whole card rather than its photo to avoid additional image cropping.
+   Motion is opt-in through pointer capability and the existing reading controls. */
+@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body:not(.reading-mode):not(.motion-paused) :is(.journey-card,.activity-card,.condition,.lens,.flip,.visual,.opener-text,.prose,.case-card,.hero-photo,.chapter-next,.author-card,.integrity) {
+    transition: scale .32s cubic-bezier(.2,.75,.25,1), translate .32s cubic-bezier(.2,.75,.25,1), box-shadow .32s ease, border-color .32s ease;
+    transform-origin: center;
+  }
+  body:not(.reading-mode):not(.motion-paused) :is(.journey-card,.activity-card,.condition,.lens,.flip,.visual,.hero-photo,.chapter-next):is(:hover,:focus-visible,:focus-within) {
+    position: relative;
+    z-index: 6;
+    scale: 1.035;
+    translate: 0 -5px;
+    box-shadow: 0 15px 34px -12px rgba(25,49,45,.30), 0 0 0 1px color-mix(in srgb,var(--accent,#7a9d90) 28%,transparent);
+  }
+  /* Hero collage uses absolute positioning; do not change its layout. */
+  body:not(.reading-mode):not(.motion-paused) .hero-photo:is(:hover,:focus-within) {
+    position: absolute;
+    scale: 1.045;
+  }
+  body:not(.reading-mode):not(.motion-paused) :is(.lens,.flip,.chapter-next):is(:hover,:focus-visible) {
+    transform: none;
+  }
+  /* Large reading panels need less movement than compact cards.
+     Suppress the outer lift when a nested card or image is active. */
+  body:not(.reading-mode):not(.motion-paused) :is(.prose,.opener-text,.case-card,.author-card,.integrity):hover:not(:has(:is(.visual,.condition,.lens,.activity-card):hover)) {
+    scale: 1.012;
+    translate: 0 -3px;
+    box-shadow: 0 13px 36px -15px rgba(25,49,45,.27);
+  }
+  body:not(.reading-mode):not(.motion-paused) .reference:hover {
+    background-color: color-mix(in srgb,var(--ribbon,#e0ece3) 38%,transparent);
+    border-radius: 8px;
+  }
+  body:not(.reading-mode):not(.motion-paused) :is(.image-open,.journey-card a):focus-visible {
+    outline: 2px solid var(--accent,#47776b);
+    outline-offset: 3px;
+  }
+}
+@media screen and (max-width: 900px) and (hover: hover) and (pointer: fine) {
+  body:not(.reading-mode):not(.motion-paused) :is(.journey-card,.activity-card,.condition,.lens,.flip,.visual,.hero-photo,.chapter-next):is(:hover,:focus-visible,:focus-within) {
+    scale: 1.015;
+    translate: 0 -2px;
+  }
+}
