@@ -1,0 +1,32 @@
+
+/* Illustrated age pathways — decorative, with all original academic copy preserved. */
+body:not(.reading-mode) .learning.learning-path {padding:clamp(20px,3.2vw,40px);border-radius:26px;background:linear-gradient(145deg,#fffefa,#fffdf9);box-shadow:0 12px 36px #29453d0d;}
+.learning-path .pathway-grid {position:relative;gap:clamp(14px,2vw,28px);align-items:stretch;grid-template-columns:repeat(3,minmax(0,1fr));}
+.learning-path .pathway-grid.filtered {grid-template-columns:minmax(0,1fr);}
+body:not(.reading-mode) .learning-path .pathway-grid:not(.filtered){padding-top:48px;}
+body:not(.reading-mode) .learning-path .pathway-grid:not(.filtered)::before {content:"";position:absolute;top:16px;left:16.66%;right:16.66%;height:2px;background:linear-gradient(90deg,#81aaba,#c58ba9 50%,#91ad79);opacity:.8;}
+body:not(.reading-mode) .learning-path .activity-card {position:relative;min-width:0;padding:clamp(17px,2vw,26px);border-radius:22px;background:#fffefa;box-shadow:0 6px 18px #234b410b;border:1px solid var(--stage-border);border-top:4px solid var(--stage-color);transition:box-shadow .25s ease,translate .25s ease;}
+body:not(.reading-mode) .learning-path .activity-card[data-age-panel="0"]{--stage-color:#39778e;--stage-border:#c4dce7;--stage-tint:#e5f1f5;background:linear-gradient(155deg,#e8f4f8 0%,#fffefa 62%);}
+body:not(.reading-mode) .learning-path .activity-card[data-age-panel="1"]{--stage-color:#985879;--stage-border:#e8cbd9;--stage-tint:#f6e5ed;background:linear-gradient(155deg,#f8e9f0 0%,#fffefa 62%);}
+body:not(.reading-mode) .learning-path .activity-card[data-age-panel="2"]{--stage-color:#567b48;--stage-border:#d5e2c6;--stage-tint:#e9f0df;background:linear-gradient(155deg,#edf4e4 0%,#fffefa 62%);}
+.learning-path .activity-card[hidden]{display:none!important;}
+.learning-path .path-step{position:absolute;top:-53px;left:50%;transform:translateX(-50%);width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--stage-border);border-radius:50%;background:#fffefa;color:var(--stage-color);font-size:11px;font-weight:800;letter-spacing:.05em;box-shadow:0 0 0 5px #fffefa;}
+.learning-path .path-step::after{content:"";position:absolute;top:39px;left:50%;height:11px;border-left:1px dashed var(--stage-color);opacity:.65;}
+.learning-path .filtered .path-step{display:none;}
+.learning-path .path-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:96px;margin-bottom:10px;}
+.learning-path .path-label{display:grid;gap:9px;min-width:0;}
+.learning-path .age-tag{color:var(--stage-color);font-size:10px;letter-spacing:.095em;line-height:1.4;}
+.learning-path .path-action{font-size:11px;font-weight:650;color:#53645e;letter-spacing:.015em;}
+.learning-path .path-illustration{width:clamp(72px,8vw,114px);flex:0 0 auto;color:var(--stage-color);transition:transform .28s ease;}
+.learning-path .path-illustration svg{display:block;width:100%;height:auto;overflow:visible;}
+.learning-path .activity-card h4{font-size:clamp(21px,2vw,27px);line-height:1.2;margin:0 0 14px;}
+.learning-path .activity-card p{font-size:clamp(14px,1.1vw,16px);line-height:1.7;}
+@media(hover:hover){body:not(.reading-mode) .learning-path .activity-card:hover{translate:0 -3px;box-shadow:0 12px 28px #234b4114;} .learning-path .activity-card:hover .path-illustration{transform:rotate(-4deg) scale(1.045);}}
+@media(max-width:900px){body:not(.reading-mode) .learning-path .pathway-grid:not(.filtered){grid-template-columns:1fr;padding:0 0 0 38px;gap:22px;}body:not(.reading-mode) .learning-path .pathway-grid:not(.filtered)::before{top:25px;bottom:25px;left:12px;right:auto;width:2px;height:auto;background:linear-gradient(#81aaba,#c58ba9,#91ad79);} .learning-path .path-step{top:22px;left:-44px;transform:none;width:30px;height:30px;} .learning-path .path-step::after{display:none;} .learning-path .path-card-top{min-height:65px;margin-bottom:8px;} .learning-path .path-illustration{width:88px;}}
+@media(max-width:450px){body:not(.reading-mode) .learning-path .pathway-grid:not(.filtered){padding-left:28px;}.learning-path .path-step{left:-33px;width:25px;height:25px;box-shadow:0 0 0 3px #fffefa;}.learning-path .pathway-grid:not(.filtered)::before{left:9px!important;} .learning-path .path-illustration{width:66px;} .learning-path .path-card-top{min-height:52px;} .learning-path .activity-card h4{font-size:21px;}}
+.reading-mode .learning-path .path-step,.reading-mode .learning-path .path-illustration,.reading-mode .learning-path .path-action{display:none!important;}
+.reading-mode .learning-path .pathway-grid{grid-template-columns:1fr;padding:0;}
+.reading-mode .learning-path .path-card-top{min-height:0;margin-bottom:8px;}
+@media(prefers-reduced-motion:reduce){.learning-path .activity-card,.learning-path .path-illustration{transition:none!important;translate:none!important;transform:none!important;}}
+.motion-paused .learning-path .activity-card,.motion-paused .learning-path .path-illustration{transition:none!important;translate:none!important;transform:none!important;}
+@media print{.learning-path .path-step,.learning-path .path-illustration,.learning-path .path-action,.learning-path .pathway-grid::before{display:none!important;} .learning-path .path-card-top{min-height:0;} .learning-path .pathway-grid{display:block!important;padding:0!important;} .learning-path .activity-card[hidden]{display:block!important;} }
