@@ -1,0 +1,37 @@
+/* The three-lens figure — scoped to Framework only. */
+.care-framework {padding:clamp(18px,3vw,34px); border-radius:28px;}
+.care-framework .figure-label {margin-bottom:18px;}
+.care-intro {display:flex; align-items:center; justify-content:space-between; gap:16px; margin:0 0 25px;}
+.care-intro h3 {font:600 clamp(25px,3vw,36px)/1.15 Georgia,serif; color:#244a43; margin:8px 0 10px;}
+.care-intro p {max-width:690px; margin:0; color:#415c56; line-height:1.65;}
+.care-intro-mark {width:92px; flex:0 0 92px; color:#568575;}
+.care-intro-mark svg {width:100%; display:block;}
+.care-lens-grid {gap:clamp(14px,2vw,24px); align-items:stretch;}
+.care-framework .care-lens {position:relative; text-align:left; min-width:0; width:100%; padding:clamp(16px,2vw,24px); min-height:0; border-radius:20px; display:flex; flex-direction:column; align-items:stretch; gap:10px; color:#243f3a; overflow:visible; white-space:normal;}
+.care-lens:nth-child(1) {--lens-ink:#356d92;}
+.care-lens:nth-child(2) {--lens-ink:#994c75;}
+.care-lens:nth-child(3) {--lens-ink:#526f37;}
+.care-lens .care-lens-top {display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:6px;}
+.care-lens .care-icon {display:grid; place-items:center; width:66px; height:66px; border-radius:22px; background:#fff9; color:var(--lens-ink); border:1px solid #ffffffc0;}
+.care-lens .care-icon svg {display:block; width:50px; height:50px;}
+.care-lens .lens-num {color:var(--lens-ink); font-size:11px; letter-spacing:.12em;}
+.care-framework .care-lens strong {font:600 clamp(23px,2.5vw,31px)/1.15 Georgia,serif; color:var(--lens-ink);}
+.care-lens .care-question {font-size:15px; line-height:1.45; font-weight:650; min-height:2.9em;}
+.care-lens .care-action {font-size:14px; line-height:1.5; font-weight:600; margin-top:2px;}
+.care-lens .care-example {display:flex; flex-direction:column; gap:7px; font-size:14px; line-height:1.55; background:#fff9; border:1px solid #ffffffa0; border-radius:13px; padding:13px; flex:1;}
+.care-lens .care-example-label {font-size:10px; font-weight:750; letter-spacing:.12em; color:var(--lens-ink);}
+.care-framework .care-lens .care-tap {display:flex; align-items:center; justify-content:space-between; font-weight:700; color:var(--lens-ink); font-size:12px; margin-top:5px;}
+.care-framework .care-lens[aria-pressed="true"] {outline:2px solid var(--lens-ink); outline-offset:2px; box-shadow:0 8px 22px #25443a18;}
+.care-feedback {display:flex; align-items:flex-start; gap:14px; background:#f0f5f0; border:1px solid #dbe7da; border-radius:16px; margin-top:24px; padding:17px 20px;}
+.care-feedback-icon {color:#548171; font-size:27px; line-height:1.2;}
+.care-feedback .eyebrow {color:#4c7465; font-size:10px;}
+.care-feedback .lens-desc {padding:4px 0 0; margin:0; color:#294b41; line-height:1.6;}
+.care-loop {display:flex; align-items:center; gap:12px; color:#426455; margin:18px 0 12px;}
+.care-loop > span {font-size:29px; color:#638d77; flex:none;}
+.care-loop p {font-size:14px; margin:0; line-height:1.5;}
+@media (max-width:950px) { .care-framework .care-lens-grid {grid-template-columns:1fr;} .care-lens .care-question {min-height:0;} .care-lens .care-icon {width:56px;height:56px;} .care-lens .care-icon svg {width:44px;height:44px;} }
+@media (max-width:540px) { .care-intro-mark {display:none;} .care-framework .care-lens {padding:17px;} .care-feedback {padding:14px;} }
+.reading-mode .care-intro-mark,.reading-mode .care-icon,.reading-mode .care-tap {display:none!important;}
+.reading-mode .care-framework .care-lens-grid {grid-template-columns:1fr;}
+.reading-mode .care-framework .care-lens {background:#fff; border-color:#d8e1db; outline:none; box-shadow:none;}
+@media print { .care-intro-mark,.care-icon,.care-tap {display:none!important;} .care-framework .care-lens-grid {grid-template-columns:1fr;} .care-framework .care-lens {break-inside:avoid;outline:none;box-shadow:none;} }
