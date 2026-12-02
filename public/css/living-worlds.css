@@ -1,0 +1,48 @@
+/* Living Worlds — decorative atmosphere, behind all reading content. */
+@media screen {
+.living-world{position:absolute;inset:0 0 auto;height:var(--world-height,720px);transform:translateY(var(--world-y,0px));z-index:-1;pointer-events:none;overflow:hidden;contain:layout paint;opacity:.92;mask-image:linear-gradient(transparent 0%,#000 9%,#000 90%,transparent 100%);}
+.living-world>svg{position:absolute;inset:0;width:100%;height:100%;display:block;mask-image:linear-gradient(90deg,#000 0%,#000 8%,#0008 19%,#0003 38%,#0003 62%,#0008 81%,#000 92%,#000 100%);}
+.world-atmosphere{position:absolute;inset:0;background:radial-gradient(ellipse at 91% 12%,color-mix(in srgb,var(--scene,#dbe7e1) 90%,white),transparent 57%),radial-gradient(ellipse at 5% 80%,color-mix(in srgb,var(--scene2,#e6efe0) 92%,white),transparent 47%);opacity:.73;animation:world-light 13s ease-in-out infinite alternate;}
+.world-mist{position:absolute;inset:-8%;background:radial-gradient(ellipse at 12% 68%,#fffef6aa 0%,transparent 24%),radial-gradient(ellipse at 91% 55%,#fffef6bb 0%,transparent 25%);animation:world-mist 19s ease-in-out infinite alternate;}
+.world-depth-sky{transform:translateY(var(--world-sky,0px));}
+.world-depth-far{transform:translateY(var(--world-far,0px));}
+.world-depth-near{transform:translateY(var(--world-near,0px));}
+.world-halo{animation:world-halo 9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center;}
+.world-rays{animation:world-rays 12s ease-in-out infinite alternate;transform-origin:1200px 90px;}
+.world-cloud{animation:world-cloud var(--duration,30s) ease-in-out var(--delay,0s) infinite alternate;}
+.world-bird-travel{animation:world-birds var(--duration,20s) ease-in-out var(--delay,0s) infinite alternate;}
+.world-wing{animation:world-wing 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center;}
+.world-wave{animation:world-wave var(--duration,10s) ease-in-out var(--delay,0s) infinite alternate;}
+.world-shimmer{animation:world-shimmer var(--duration,5s) ease-in-out var(--delay,0s) infinite alternate;}
+.world-grass{animation:world-grass var(--duration,5s) ease-in-out var(--delay,0s) infinite alternate;transform-box:fill-box;transform-origin:50% 100%;}
+.world-petal{animation:world-petal var(--duration,12s) linear var(--delay,0s) infinite;transform-box:fill-box;transform-origin:center;}
+.world-butterfly{animation:world-butterfly var(--duration,14s) ease-in-out var(--delay,0s) infinite alternate;}
+.world-flap{animation:world-flap 1.05s ease-in-out infinite;transform-box:fill-box;transform-origin:center;}
+.world-firefly{animation:world-firefly var(--duration,8s) ease-in-out var(--delay,0s) infinite alternate;}
+.world-rain{animation:world-rain var(--duration,2.5s) linear var(--delay,0s) infinite;}
+.living-world[data-response="considered"] .world-atmosphere{background:radial-gradient(ellipse at 92% 20%,#bce5c1,transparent 65%),radial-gradient(ellipse at 3% 75%,#dedaf2,transparent 55%);}
+.living-world[data-response="review"] .world-atmosphere{background:radial-gradient(ellipse at 92% 20%,#f5d7a0,transparent 65%),radial-gradient(ellipse at 3% 75%,#e3d6ed,transparent 55%);}
+body:not(.reading-mode) main>section:has(.living-world)>.weather-field{display:none;}
+body:not(.reading-mode) main>section:has(.living-world)>.landscape-scene{opacity:.6;}
+body:not(.reading-mode) main>section:has(.living-world)>.scene-edge{z-index:-1;}
+.living-world:not(.world-visible) *,.motion-paused .living-world *{animation-play-state:paused!important;}
+.reading-mode .living-world{display:none!important;}
+@keyframes world-light{from{opacity:.42;}to{opacity:.88;}}
+@keyframes world-mist{from{transform:translate3d(-4%,1%,0);opacity:.48;}to{transform:translate3d(5%,-2%,0);opacity:.85;}}
+@keyframes world-halo{from{transform:scale(.88);opacity:.62;}to{transform:scale(1.16);opacity:1;}}
+@keyframes world-rays{from{transform:rotate(-5deg);opacity:.36;}to{transform:rotate(5deg);opacity:.9;}}
+@keyframes world-cloud{from{transform:translate3d(-100px,-9px,0);}to{transform:translate3d(125px,16px,0);}}
+@keyframes world-birds{from{transform:translate(-115px,35px);}to{transform:translate(155px,-64px);}}
+@keyframes world-wing{0%,100%{transform:scaleY(.85);}50%{transform:scaleY(1.4);}}
+@keyframes world-wave{from{transform:translate(-100px,12px);}to{transform:translate(105px,-14px);}}
+@keyframes world-shimmer{from{opacity:.15;transform:scaleX(.6);}to{opacity:.9;transform:scaleX(1.4);}}
+@keyframes world-grass{from{transform:rotate(-6deg);}to{transform:rotate(8deg);}}
+@keyframes world-petal{0%{transform:translate(-45px,-180px) rotate(0);opacity:0;}15%{opacity:.8;}80%{opacity:.72;}100%{transform:translate(60px,240px) rotate(230deg);opacity:0;}}
+@keyframes world-butterfly{0%{transform:translate(-30px,55px) rotate(-8deg);}35%{transform:translate(55px,-45px) rotate(9deg);}70%{transform:translate(-12px,-95px) rotate(-6deg);}100%{transform:translate(65px,-25px) rotate(8deg);}}
+@keyframes world-flap{0%,100%{transform:scaleX(1);}50%{transform:scaleX(.35);}}
+@keyframes world-firefly{from{transform:translate(-15px,25px);opacity:.3;}to{transform:translate(26px,-35px);opacity:.95;}}
+@keyframes world-rain{0%{transform:translate(25px,-100px);opacity:0;}15%{opacity:.7;}80%{opacity:.6;}100%{transform:translate(-48px,180px);opacity:0;}}
+}
+@media screen and (max-width:650px){.living-world{opacity:.67;}.living-world>svg{mask-image:linear-gradient(90deg,#000 0%,#0004 30%,#0004 70%,#000 100%);}.world-rays,.world-bird-travel{display:none;}}
+@media(prefers-reduced-motion:reduce){.living-world *{animation:none!important;}.world-depth-sky,.world-depth-far,.world-depth-near{transform:none!important;}}
+@media print{.living-world{display:none!important;}}
