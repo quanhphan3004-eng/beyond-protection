@@ -66,7 +66,7 @@ qa('[data-choice]').forEach(b =>
       void result.offsetWidth;
       result.classList.add('lab-reveal');
     }
-    qs('details', card).open = true;
+    if (!card.classList.contains('lab-compact') || reading) qs('details', card).open = true;
   }),
 );
 qa('[data-lab-next]').forEach(b => b.addEventListener('click', () => {
@@ -75,7 +75,7 @@ qa('[data-lab-next]').forEach(b => b.addEventListener('click', () => {
   const tab = qs('.lab-tabs [data-case="'+n+'"]');
   if (tab) {
     tab.focus({preventScroll:true});
-    tab.scrollIntoView({block:'center', behavior:prefersReduced || document.body.classList.contains('motion-paused') ? 'instant' : 'smooth'});
+    if (tab.getBoundingClientRect().top < 90 || tab.getBoundingClientRect().bottom > innerHeight) tab.scrollIntoView({block:'nearest', behavior:prefersReduced || document.body.classList.contains('motion-paused') ? 'instant' : 'smooth'});
   }
 }));
 qa('[data-lens]').forEach(b =>
