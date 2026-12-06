@@ -55,8 +55,8 @@ const footer = {
   course: 'EPRO501 · Assessment 3 · Beyond Protection',
   note: 'Private assessment review · sources and image credits included',
   pdf: {
-    href: '/docs/EPRO501_Assignment3_Final_2737_Words.pdf',
-    filename: 'EPRO501_Assignment3_Final_2737_Words.pdf',
+    href: '/docs/EPRO501_Assignment3_FINAL.pdf',
+    filename: 'EPRO501_Assignment3_FINAL.pdf',
   },
 };
 
