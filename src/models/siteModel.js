@@ -55,8 +55,8 @@ const footer = {
   course: 'EPRO501 · Assessment 3 · Beyond Protection',
   note: 'Private assessment review · sources and image credits included',
   pdf: {
-    href: '/docs/EPRO501_Assignment%203%20Multimedia%20Text_Quynh%20Anh%20Phan_IKO3016030.pdf',
-    filename: 'EPRO501_Assignment 3 Multimedia Text_Quynh Anh Phan_IKO3016030.pdf',
+    href: '/docs/EPRO501_Assignment3_Final_2737_Words.pdf',
+    filename: 'EPRO501_Assignment3_Final_2737_Words.pdf',
   },
 };
 
