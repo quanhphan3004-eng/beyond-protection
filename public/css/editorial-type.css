@@ -56,3 +56,72 @@ header.editorial-header .header-read,.primary,.secondary,button,.text-link { fon
   body { font-family: Georgia, "Times New Roman", serif; }
   h1,h2,h3,h4 { font-family: Georgia, "Times New Roman", serif; }
 }
+
+/* Editorial hierarchy: distinguish narrative leads, academic sections and activity titles. */
+.chapter .section-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--editorial-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .095em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--forest, #31574d);
+  margin: 0 0 10px;
+}
+.chapter .section-kicker::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  flex: 0 0 24px;
+  background: currentColor;
+  opacity: .65;
+}
+.chapter .prose h3,
+.chapter .subchapter > h3,
+.chapter .learning h3,
+.chapter .integrity h3,
+.chapter .evidence-top h3 {
+  font-size: clamp(25px, 2.15vw, 32px);
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -.018em;
+  text-wrap: pretty;
+  margin: 0 0 .65em;
+}
+.chapter .prose p + h3 { margin-top: 1.15em; }
+.chapter .prose .section-kicker + h3 { margin-top: 0; }
+.chapter .opener-text h3 {
+  font-size: clamp(23px, 2vw, 30px);
+  line-height: 1.2;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -.015em;
+  margin: 0 0 .6em;
+}
+.chapter .learning-path .activity-card h4 {
+  font-size: clamp(20px, 1.8vw, 25px);
+  font-weight: 500;
+  line-height: 1.24;
+  text-wrap: balance;
+}
+.chapter .integrity p + h3 { margin-top: 1.25em; }
+.chapter .figure-label { font-family: var(--editorial-body); font-size: 13px; font-weight: 600; letter-spacing: .005em; }
+.chapter .lead-note { font-size: 17px; line-height: 1.7; font-weight: 500; }
+#lab .lab-scenario h3 { font-size: clamp(24px, 2.15vw, 31px); line-height: 1.22; }
+#lab .lab-question { font-size: clamp(21px, 1.85vw, 26px); line-height: 1.24; }
+@media screen and (max-width: 650px) {
+  .chapter .section-kicker { font-size: 10px; letter-spacing: .07em; gap: 8px; margin-bottom: 9px; }
+  .chapter .section-kicker::before { width: 18px; flex-basis: 18px; }
+  .chapter .prose h3,.chapter .subchapter > h3,.chapter .learning h3,
+  .chapter .integrity h3,.chapter .evidence-top h3 { font-size: clamp(23px, 5.6vw, 27px); }
+  .chapter .opener-text h3 { font-size: 23px; }
+  .chapter .learning-path .activity-card h4 { font-size: 21px; }
+}
+@media print {
+  .chapter .section-kicker { display: none; }
+  .chapter .prose h3,.chapter .subchapter > h3,.chapter .learning h3,
+  .chapter .integrity h3,.chapter .evidence-top h3 { font-size: 16pt; break-after: avoid; }
+}
