@@ -125,3 +125,150 @@ header.editorial-header .header-read,.primary,.secondary,button,.text-link { fon
   .chapter .prose h3,.chapter .subchapter > h3,.chapter .learning h3,
   .chapter .integrity h3,.chapter .evidence-top h3 { font-size: 16pt; break-after: avoid; }
 }
+
+/* Slim editorial masthead: retain every chapter while freeing the reading viewport. */
+@media screen {
+  html { scroll-padding-top: var(--header-clearance, 76px); }
+  header.editorial-header, header.editorial-header.compact {
+    top: 6px;
+    width: min(1640px, calc(100% - 24px));
+    min-height: 0;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "brand nav reading";
+    gap: 12px;
+    padding: 7px 12px;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px #214e4318;
+  }
+  header.editorial-header.compact { top: 4px; padding-block: 4px; border-radius: 13px; }
+  header.editorial-header .brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    position: relative;
+    padding: 0;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.08;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  header.editorial-header .brand-mark {
+    position: static;
+    display: grid;
+    width: 31px;
+    height: 33px;
+    border-radius: 10px;
+    flex: 0 0 31px;
+  }
+  header.editorial-header .brand-mark svg { width: 22px; height: 22px; }
+  header.editorial-header .brand-name { display: block; }
+  header.editorial-header .brand small { display: none; }
+  header.editorial-header .nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    gap: 1px;
+    margin: 0;
+    padding: 1px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  header.editorial-header .nav a {
+    flex: 0 1 auto;
+    min-height: 44px;
+    padding: 7px 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -.012em;
+    border-radius: 8px;
+    color: #36574e;
+    box-shadow: none;
+  }
+  header.editorial-header .nav a.active {
+    color: var(--item-ink);
+    background: var(--item-tint);
+    border-color: transparent;
+    font-weight: 700;
+    box-shadow: inset 0 -2px 0 var(--item-ink);
+  }
+  header.editorial-header .nav-slider { display: none; }
+  header.editorial-header .header-read {
+    min-height: 44px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 9px;
+    white-space: nowrap;
+    max-width: none;
+    box-shadow: none;
+  }
+  header.editorial-header .mobile-menu { display: none; }
+  .progress { height: 2px; opacity: .75; }
+  /* Accent comes from contrast and weight, not additional oversized text. */
+  .hero h1 { font-weight: 600; }
+  .chapter-head h2, body:not(.reading-mode) .chapter-head h2 { font-weight: 600; }
+  .chapter-head h2 em { font-weight: 500; }
+  .chapter .prose h3,.chapter .subchapter > h3,.chapter .learning h3,
+  .chapter .integrity h3,.chapter .evidence-top h3 { font-weight: 600; }
+  .chapter .learning-path .activity-card h4 { font-weight: 600; }
+  .opening-quote h2 { font-weight: 600; }
+  .chapter .quote { font-weight: 500; }
+  .chapter .section-kicker { font-weight: 700; letter-spacing: .10em; }
+}
+@media screen and (min-width: 1180px) and (max-width: 1350px) {
+  header.editorial-header, header.editorial-header.compact { gap: 8px; }
+  header.editorial-header .brand { font-size: 20px; }
+  header.editorial-header .nav a { font-size: 12px; padding-inline: 6px; }
+}
+@media screen and (max-width: 1179px) {
+  header.editorial-header, header.editorial-header.compact {
+    grid-template-columns: auto minmax(0,1fr) auto;
+    grid-template-areas: "brand mobile reading";
+  }
+  header.editorial-header .nav { display: none; }
+  header.editorial-header .mobile-menu {
+    grid-area: mobile;
+    display: block;
+    justify-self: end;
+    width: min(100%, 220px);
+    max-width: 220px;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 7px 8px;
+    font: 600 14px/1.2 var(--editorial-body);
+    border-radius: 9px;
+    border: 1px solid #bad1c3;
+    color: var(--nav-ink, #315e50);
+    background: #fffdf8;
+  }
+}
+@media screen and (max-width: 650px) {
+  header.editorial-header, header.editorial-header.compact {
+    width: calc(100% - 12px);
+    padding-inline: 8px;
+    gap: 6px;
+    border-radius: 12px;
+  }
+  header.editorial-header .brand { font-size: clamp(16px,3.6vw,21px); gap: 4px; }
+  header.editorial-header .brand-mark { width: 28px; height: 30px; flex-basis: 28px; }
+  header.editorial-header .mobile-menu { width: 100%; max-width: none; font-size: 13px; padding-inline: 5px; }
+  header.editorial-header .header-read { font-size: 0; padding-inline: 10px; }
+  header.editorial-header .header-read::before { content: "Read"; font-size: 12px; }
+  header.editorial-header .header-read[aria-pressed="true"]::before { content: "Explore"; }
+  header.editorial-header .header-read span { display: none; }
+}
+@media screen and (max-width: 400px) {
+  header.editorial-header .brand-name {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+  header.editorial-header .brand { min-width: 44px; min-height: 44px; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  header.editorial-header { transition: none; }
+}

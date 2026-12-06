@@ -55,16 +55,19 @@
   document.querySelectorAll('.wide-photo,.journey-card,.hero-photo,.case-visual').forEach(x => enter.observe(x));
   function update() {
     scheduled = false;
-    head.classList.toggle('compact', scrollY > 80);
+    // Hysteresis prevents the sticky header from flickering near the threshold.
+    const compact = head.classList.contains('compact');
+    head.classList.toggle('compact', compact ? scrollY > 45 : scrollY > 100);
     const active = nav.querySelector('a.active');
+    const selectedChapter = document.querySelector('.mobile-menu')?.value;
+    const c = colors[active?.hash.slice(1) || selectedChapter] || colors.home;
+    document.documentElement.style.setProperty('--nav-ink', c[0]);
+    document.documentElement.style.setProperty('--nav-pale', c[1]);
     if (active && nav.offsetWidth > 0) {
-      const c = colors[active.hash.slice(1)] || colors.home;
-      document.documentElement.style.setProperty('--nav-ink', c[0]);
-      document.documentElement.style.setProperty('--nav-pale', c[1]);
       slider.style.width = active.offsetWidth + 'px';
       slider.style.transform = `translateX(${active.offsetLeft}px)`;
     }
-    document.documentElement.style.setProperty('--header-clearance', (head.offsetHeight + (parseFloat(getComputedStyle(head).top) || 0) + 12) + 'px');
+    document.documentElement.style.setProperty('--header-clearance', (head.offsetHeight + (parseFloat(getComputedStyle(head).top) || 0) + 8) + 'px');
     const progress = document.querySelector('.progress');
     if (progress) progress.style.top = head.getBoundingClientRect().bottom + 3 + 'px';
 
