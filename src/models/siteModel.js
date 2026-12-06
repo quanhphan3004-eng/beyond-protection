@@ -36,7 +36,7 @@ const imagesDir = path.join(__dirname, '..', '..', 'public', 'images');
 const optionalImage = file => (fs.existsSync(path.join(imagesDir, file)) ? `/images/${file}` : null);
 
 const author = {
-  name: 'Phan Quynh Anh',
+  name: 'Quynh Anh Phan',
   initials: 'QA',
   studentId: 'IKO3016030',
   program: 'Master of Teaching (Early Childhood)',
@@ -48,7 +48,7 @@ const assessment = {
   logoFile: 'ikon-logo.png',
   code: 'EPRO501 · Assessment 3',
   course: 'Early Childhood Education and Care in the Australian Context',
-  title: 'Multimodal text · Beyond Protection: The Invisible Art of Care',
+  title: 'Assignment 3: Multimodal Text · Beyond Protection',
 };
 
 const footer = {
