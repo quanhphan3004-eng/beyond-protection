@@ -272,3 +272,48 @@ header.editorial-header .header-read,.primary,.secondary,button,.text-link { fon
 @media (prefers-reduced-motion: reduce) {
   header.editorial-header { transition: none; }
 }
+
+/* Expressive editorial signatures — accent only the strongest words, keep body and masthead calm. */
+.type-butterfly { display:none; }
+@media screen {
+  body:not(.reading-mode) #home .hero h1 {font-weight:650;line-height:.99;letter-spacing:-.04em;overflow:visible;}
+  body:not(.reading-mode) .hero-signature {position:relative;display:inline-block;font-style:italic;font-weight:400;color:#527763;letter-spacing:-.052em;white-space:nowrap;}
+  body:not(.reading-mode) .hero h1 .signature-dot {color:#a45d86;}
+  body:not(.reading-mode) .hero-lead {font-weight:500;}
+  body:not(.reading-mode) .hero-lead em {font-family:var(--editorial-display);font-weight:500;font-size:1.23em;color:#365f50;}
+  body:not(.reading-mode) .chapter-head h2 {font-weight:650;}
+  body:not(.reading-mode) .chapter-head h2 .chapter-signature {position:relative;display:inline-block;font-weight:400;font-style:italic;color:var(--accent);}
+  body:not(.reading-mode) .chapter-manifesto {display:inline-block;font-family:var(--editorial-display);font-size:clamp(23px,2.3vw,31px);font-style:italic;font-weight:400;line-height:1.28;color:var(--accent);}
+  body:not(.reading-mode) .journey-copy h3 {font-weight:600;line-height:1.13;}
+  body:not(.reading-mode) .journey-copy h3 em {font-weight:400;display:block;}
+  body:not(.reading-mode) #journey .journey-card:nth-of-type(1) .journey-copy h3 em {color:#245d86;}
+  body:not(.reading-mode) #journey .journey-card:nth-of-type(2) .journey-copy h3 em {color:#86456d;}
+  body:not(.reading-mode) #journey .journey-card:nth-of-type(3) .journey-copy h3 em {color:#436c3a;}
+  body:not(.reading-mode) .chapter .editorial-pullquote {font-family:var(--editorial-display);font-size:clamp(24px,2.5vw,34px);font-style:normal;font-weight:500;line-height:1.22;letter-spacing:-.017em;background:transparent;border-inline-start:2px solid var(--accent);border-radius:0;padding:.4em 0 .45em .6em;color:var(--accent);}
+  body:not(.reading-mode) .editorial-pullquote em {font-weight:500;font-style:italic;}
+  body:not(.reading-mode) .critical-line {font-weight:650;color:var(--accent,#315e4e);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent,#315e4e) 30%,transparent);text-decoration-thickness:.08em;text-underline-offset:.19em;}
+  body:not(.reading-mode) .chapter .learning-path .activity-card h4 {font-style:italic;font-weight:500;color:var(--accent);}
+  body:not(.reading-mode) .type-butterfly {position:absolute;display:block;width:clamp(26px,4.4vw,56px);height:auto;color:#bd7993;pointer-events:none;inset-inline-end:.04em;top:-.44em;transform:rotate(-17deg);transform-origin:center;animation:typeButterflyFloat 5.6s ease-in-out infinite;filter:drop-shadow(0 2px 2px #8c4d5d16);}
+  body:not(.reading-mode) .hero-signature .type-butterfly {inset-inline-end:.16em;top:-.39em;}
+  body:not(.reading-mode) .chapter-signature .type-butterfly {width:clamp(22px,2.7vw,34px);top:-.42em;inset-inline-end:.03em;}
+  body:not(.reading-mode) #safety .type-butterfly {color:#6b9fbb;animation-delay:-.7s;}
+  body:not(.reading-mode) #health .type-butterfly {color:#bd7993;animation-delay:-2s;}
+  body:not(.reading-mode) #nutrition .type-butterfly {color:#8ba665;animation-delay:-3s;}
+  .type-butterfly svg {display:block;width:100%;height:auto;overflow:visible;}
+  .type-butterfly .butterfly-left {transform-origin:32px 26px;animation:typeWingLeft 1.65s ease-in-out infinite;}
+  .type-butterfly .butterfly-right {transform-origin:32px 26px;animation:typeWingRight 1.65s ease-in-out infinite;}
+  .motion-paused .type-butterfly,.motion-paused .type-butterfly g {animation-play-state:paused!important;}
+}
+@keyframes typeButterflyFloat {0%,100%{transform:translate(0,0) rotate(-17deg);}35%{transform:translate(4px,-8px) rotate(-10deg);}70%{transform:translate(-3px,-3px) rotate(-22deg);}}
+@keyframes typeWingLeft {0%,100%{transform:scaleX(1);}50%{transform:scaleX(.62);}}
+@keyframes typeWingRight {0%,100%{transform:scaleX(1);}50%{transform:scaleX(.64);}}
+@media screen and (max-width:650px){
+  body:not(.reading-mode) #home .hero h1 {font-size:clamp(43px,12.5vw,76px);}
+  body:not(.reading-mode) .hero-signature .type-butterfly {width:29px;top:-.39em;}
+  body:not(.reading-mode) .chapter-signature .type-butterfly {display:none;}
+  body:not(.reading-mode) .chapter-manifesto {font-size:23px;}
+}
+@media (prefers-reduced-motion:reduce){.type-butterfly,.type-butterfly g{animation:none!important;}}
+.reading-mode .type-butterfly{display:none!important;}
+.reading-mode .hero-signature{font-style:normal;font-weight:inherit;}
+@media print{.type-butterfly{display:none!important;}}
